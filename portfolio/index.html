@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cecilia Dominici - Portfolio</title>
+<meta name="description" content="Portfolio">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Schibsted+Grotesk:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Additions for the shorter page: expertise rows, open case studies, campaign rows. */
+.expertise { display: grid; }
+.expertise-row {
+  display: grid;
+  gap: 6px 40px;
+  padding-block: 22px;
+  border-top: 1px solid var(--rule);
+}
+.expertise-row:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 800px) {
+  .expertise-row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); align-items: baseline; }
+}
+.expertise-row h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-2); line-height: 1.2; }
+.expertise-row .detail { display: grid; gap: 6px; }
+.expertise-row .detail p { color: var(--muted); }
+.expertise-row .proof { color: var(--ink) !important; font-weight: 500; }
+.expertise-row .proof span {
+  font-size: var(--step--1); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent); margin-right: 8px;
+}
+.study { padding-block: 56px; border-top: 1px solid var(--rule); display: grid; gap: 32px; }
+.study:first-of-type { border-top: 0; padding-top: 0; }
+.study:last-of-type { padding-bottom: 0; }
+.study-head { display: grid; gap: 10px; }
+.study-head h2 { font-size: var(--step-3); }
+.results { padding: 20px 24px; background: var(--accent-soft); border-radius: var(--radius); display: grid; gap: 12px; }
+.results h4 { color: var(--accent); }
+.campaigns { display: grid; gap: 48px; }
+.section-head.tight { margin-bottom: 32px; }
+/* Case study tiles, contact box, first block spacing */
+@media (min-width: 860px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; } details.card[open] { grid-column: 1 / -1; } }
+.cards .summary-text { gap: 10px; }
+.cards .summary-text h2 { font-size: var(--step-3); line-height: 1.1; color: var(--accent); }
+.tile-line { font-size: var(--step-0); color: var(--ink); line-height: 1.45; }
+.figure { font-family: var(--display); font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; color: var(--accent); }
+.figure { white-space: nowrap; }
+.figure small { font-size: 0.34em; font-family: var(--body); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+details.card > summary.tile { display: block; padding: 0; }
+.tile-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+.tile-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 20px 24px 24px; }
+details[open] > summary.tile .tile-img { display: none; }
+.band .section { padding-block: 56px; }
+.band .band-label { margin-bottom: 24px; color: var(--band-muted); }
+.band .logo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; justify-items: start; }
+@media (min-width: 560px) { .band .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .band .logo-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.band .logo-wall img { max-height: 40px; max-width: 150px; object-fit: contain; object-position: left center; }
+.band .featured { display: block; margin-top: 40px; padding-top: 32px; }
+.band .featured-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+.contact-block { display: grid; gap: 24px; }
+.contact-row { padding: 24px 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); gap: 20px 56px; }
+@media (min-width: 760px) { .contact-row { display: flex; flex-wrap: wrap; } }
+.hero .list { gap: 14px; margin-top: 8px; }
+.hero .list li { font-size: 1.125rem; line-height: 1.45; }
+.areas { display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.areas h3 { font-size: var(--step-0); }
+.areas p { font-size: var(--step--1); }
+.photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-row .wide { grid-column: span 2; }
+</style>
+</head>
+<body>
+
+<main>
+
+<!-- Intro: unchanged -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Portfolio</p>
+      <h1 class="display">Cecilia Dominici</h1>
+      <p class="lede">Content strategy and behaviour change for digital products</p>
+      <ul class="list">
+        <li>Content as product, from concept to launch</li>
+        <li>Behaviour change programmes, built with clinical and wellness experts</li>
+        <li>UX content and service design across app, web and CRM</li>
+        <li>Content teams and operations for new products and new markets</li>
+        <li>Commercial models and partnerships, from rate card to investor pitch</li>
+        <li>Content measured by engagement, behaviour change and revenue</li>
+      </ul>
+    </div>
+    <div class="hero-photo">
+      <img src="../assets/img/portrait.jpg" width="900" height="1124" alt="Portrait of Cecilia Dominici">
+    </div>
+  </div>
+</section>
+
+<!-- Logos: unchanged -->
+<div class="band">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow band-label">Some of the brands and organisations I've worked with</p>
+      <div class="logo-wall">
+        <img class="logo-lift" src="../assets/img/logo-hb-and-me.png" alt="H&amp;B&amp;Me">
+        <img src="../assets/img/logo-cancer-research-uk.png" alt="Cancer Research UK">
+        <img src="../assets/img/logo-tictrac.png" alt="Tictrac by Dialogue">
+        <img src="../assets/img/logo-we.png" alt="WE">
+        <img src="../assets/img/logo-abbott.png" alt="Abbott">
+        <img src="../assets/img/logo-capgemini.png" alt="Capgemini">
+        <img src="../assets/img/logo-deutsche-bank.png" alt="Deutsche Bank">
+        <img src="../assets/img/logo-xbox.png" alt="Xbox">
+        <img src="../assets/img/logo-amcor.png" alt="Amcor">
+        <img src="../assets/img/logo-gsk.png" alt="GSK">
+      </div>
+      <div class="featured">
+        <p class="eyebrow band-label">Featured on</p>
+        <div class="featured-logos">
+        <img src="../assets/img/logo-prweek.png" alt="PRWeek">
+        <img src="../assets/img/logo-the-drum.png" alt="The Drum">
+      </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Case studies: three, shown open -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Case studies</h2>
+    </div>
+    <div class="cards">
+
+    <details class="card">
+      <summary class="tile"><img class="tile-img" src="../assets/img/tile-hbandme.jpg" alt="H&amp;B&amp;Me app screens showing a biological age score" style="object-position:center"><span class="tile-row"><span class="summary-text"><h2>H&amp;B&amp;Me</h2><span class="tile-line">From concept to live product in three months</span></span><span class="toggle" aria-hidden="true"></span></span></summary>
+      <div class="card-body">
+    <div class="case">
+      <div class="case-text">
+          <ul class="list">
+            <li><strong>Developed 12 evidence-based behaviour change programmes</strong> across Nutrition, Mental Wellbeing, Fitness, and Sleep.</li>
+            <li><strong>Created innovative content-based user journeys</strong> integrating UX, notifications, and marketing automation.</li>
+            <li><strong>Produced 200+ content pieces in 3 months</strong> for MVP launch.</li>
+            <li>Partnered with FIIT to deliver exclusive fitness workouts</li>
+          </ul>
+          <div class="results">
+            <h4>Results</h4>
+            <ul class="list">
+              <li>In a 9-week trial, <strong>87% of users reported improvements</strong> in energy, mood, sleep and diet.</li>
+              <li>After 10 days, <strong>90% reported positive changes</strong> in daily health habits.</li>
+              <li>I am a <strong>named inventor</strong> on the product's patent.</li>
+              <li>H&amp;B&amp;Me went on to win the Salesforce Customer Experience Gamechanger Award at the 2025 Retail Week Awards.</li>
+            </ul>
+          </div>
+      </div>
+      <div class="case-media">
+        <div class="embed">
+          <iframe src="https://drive.google.com/file/d/1MSO9tXZTV3nN_-M-_Dke67p4H1KyYKAl/preview" title="H&amp;B&amp;Me" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+        </div>
+    </details>
+
+    <details class="card">
+      <summary class="tile"><img class="tile-img" src="../assets/img/tile-tictrac.jpg" alt="Tictrac app health assessment screen" style="object-position:right center"><span class="tile-row"><span class="summary-text"><h2>Tictrac</h2><span class="tile-line">Content that doubled engagement and became a product</span></span><span class="toggle" aria-hidden="true"></span></span></summary>
+      <div class="card-body">
+    <div class="case case-media-first">
+      <div class="case-text">
+          <ul class="list">
+            <li>Produced <strong>250+ multi-format content pieces</strong> (written, audio, and video).</li>
+            <li>Designed and delivered health-focused <strong>ROI frameworks</strong> to optimise business impact.</li>
+            <li>Collaborated with Product and UX teams to create a new CMS, increasing content delivery efficiency.</li>
+            <li>Established an expert contributor network for wellness insights, ensuring credible and high-quality content.</li>
+          </ul>
+          <div class="results">
+            <h4>Results</h4>
+            <ul class="list">
+              <li><strong>Doubled user engagement</strong> across key accounts.</li>
+              <li>Platform users recorded <strong>2.1x more physical activity</strong>.</li>
+              <li>Tictrac was acquired by Dialogue Health Technologies in 2021.</li>
+            </ul>
+          </div>
+      </div>
+      <div class="case-media">
+        <div class="embed">
+          <iframe src="https://drive.google.com/file/d/1G2lcPo1qXK3EGseV75Ok_fS7pcS-3DH6/preview" title="Tictrac" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+        </div>
+    </details>
+
+    <details class="card">
+      <summary class="tile"><img class="tile-img" src="../assets/img/cruk-wristbands.jpg" alt="Cancer Research UK wristbands on two linked hands" style="object-position:center"><span class="tile-row"><span class="summary-text"><h2>Cancer Research UK</h2><span class="tile-line">A content engine for campaigns and fundraising</span></span><span class="toggle" aria-hidden="true"></span></span></summary>
+      <div class="card-body">
+    <div class="case">
+      <div class="case-text">
+          <ul class="list">
+            <li>Built and led a team of <strong>20+ professionals</strong>, including content specialists, designers, and community managers.</li>
+            <li>Created a <strong>content engine producing 700+ pieces monthly</strong> for an organic audience of over 5M across multiple brands.</li>
+            <li>Developed and implemented a <strong>social media crisis management framework</strong>, ensuring brand consistency in high-pressure scenarios.</li>
+          </ul>
+          <div class="results">
+            <h4>Results</h4>
+            <ul class="list">
+              <li><strong>£1M+ in additional revenue</strong> from beta testing Facebook Donate with Facebook.</li>
+              <li>Walk All Over Cancer <strong>raised £1M+</strong> in March 2017.</li>
+            </ul>
+          </div>
+      </div>
+      <div class="case-media">
+        <div class="photo"><img src="../assets/img/cruk-wristbands.jpg" width="1600" height="900" alt="Cancer Research UK wristbands on two linked hands" loading="lazy"></div>
+      </div>
+    </div>
+        </div>
+    </details>
+  </div>
+  </div>
+</section>
+
+<!-- Testimonials: all six, no stock photo -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What people say about me</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>"Cecilia is incredibly talented and a joy to work with. She sought to make a difference for customers and produce excellent content of all forms. She is a very strong leader of direct and indirect teams."</blockquote>
+        <figcaption><strong>Katie Wadey</strong>, CPCO | CGO | CEO | NED</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Cecilia is a powerhouse! She's one of the most creative, driven, and knowledgeable people I've ever worked with. She inspires great loyalty within the team and strikes the perfect balance between support and independence."</blockquote>
+        <figcaption><strong>Karen Deehan</strong>, Content Specialist</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Cecilia maintained a perfect balance of keeping the creative team inspired while never micromanaging. Even under pressure, she stayed calm and always had the team's best interests in mind."</blockquote>
+        <figcaption><strong>Emma Lansdown</strong>, Senior Designer</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"I was impressed by Cecilia's expertise and ability to find solutions to the challenges of operating a multi-channel approach. She continually refined cross-channel integration to ensure messaging was relevant, impactful, and consistent."</blockquote>
+        <figcaption><strong>Peter Zarko-Flynn</strong>, AI Strategist</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Cecilia was the first manager I ever had who genuinely cared about my career progression and where I wanted to go. She created opportunities for me and made me feel valued."</blockquote>
+        <figcaption><strong>Roi Perez</strong>, Digital Strategist</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>"Cecilia builds and supports great teams to reach organisational goals. She listens, guides, and navigates complexity while always keeping the team's needs in focus."</blockquote>
+        <figcaption><strong>Laura Peters</strong>, External Relations Director</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-block">
+      <h2>Let's connect</h2>
+      <p class="lede">I'd love to collaborate on transformative projects that drive digital innovation, inspire audiences, and deliver measurable results.</p>
+      <dl class="contact-list contact-row">
+        <div><dt>Email</dt><dd><a href="mailto:hello@ceciliadominici.com">hello@ceciliadominici.com</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ceciliadominici" target="_blank" rel="noopener">linkedin.com/in/ceciliadominici</a></dd></div>
+        <div><dt>Phone</dt><dd>+44 7356 205095</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
